@@ -3,20 +3,29 @@
     "title": "Quadra de tênis concluída em Sete Lagoas",
     "location": "Sete Lagoas, Minas Gerais",
     "status": "Projeto concluído",
-    "description": "Quadra de tênis com piso azul, área de escape verde e rede, registrada em duas vistas.",
-    "photoNote": "Versões exibidas receberam tratamento de imagem com IA; fotos originais preservadas.",
+    "description": "Quadra de tênis com piso azul, área de escape verde e rede, registrada em três ângulos — incluindo uma vista em uso.",
+    "photoNote": "Fotos reais com tratamento visual assistido por IA; arquivos originais preservados.",
     "photos": [
       {
         "id": "vista-01",
         "original": "assets/project-cases/sete-lagoas-mg/original-01.png",
         "enhanced": "assets/project-cases/sete-lagoas-mg/enhanced-01.webp",
+        "caption": "Vista lateral",
         "alt": "Quadra de tênis concluída em Sete Lagoas, MG, vista lateral com piso azul e rede."
       },
       {
         "id": "vista-02",
         "original": "assets/project-cases/sete-lagoas-mg/original-02.png",
         "enhanced": "assets/project-cases/sete-lagoas-mg/enhanced-02.webp",
+        "caption": "Vista frontal",
         "alt": "Quadra de tênis concluída em Sete Lagoas, MG, vista frontal com marcações e área verde."
+      },
+      {
+        "id": "vista-03",
+        "original": "assets/project-cases/sete-lagoas-mg/original-03.jpg",
+        "enhanced": "assets/project-cases/sete-lagoas-mg/enhanced-03.webp",
+        "caption": "Quadra em uso",
+        "alt": "Jogadores utilizando a quadra de tênis azul em Sete Lagoas, MG, vistos através do alambrado."
       }
     ]
   },
@@ -31,12 +40,14 @@
         "id": "vista-01",
         "original": "assets/project-cases/monte-siao-mg/original-01.png",
         "enhanced": "assets/project-cases/monte-siao-mg/enhanced-01.webp",
+        "caption": "Vista lateral",
         "alt": "Quadra de areia concluída em Monte Sião, MG, vista pela lateral do alambrado."
       },
       {
         "id": "vista-02",
         "original": "assets/project-cases/monte-siao-mg/original-02.png",
         "enhanced": "assets/project-cases/monte-siao-mg/enhanced-02.webp",
+        "caption": "Outra vista da quadra",
         "alt": "Outra vista da quadra de areia concluída em Monte Sião, MG, com cercamento e refletores."
       }
     ]

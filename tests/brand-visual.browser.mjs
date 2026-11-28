@@ -2,12 +2,15 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { startStaticServer } from './helpers/static-server.mjs';
+import projects from '../data/completed-projects.json' with { type: 'json' };
 
 const server=await startStaticServer();
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const output='work/brand-visual-qa';
 await mkdir(output,{recursive:true});
 const results=[];
+const completedProjectCount=Object.keys(projects).length;
+const completedProjectPhotoCount=Object.values(projects).reduce((count,project)=>count+project.photos.length,0);
 try {
   for(const width of [360,390,768,834,1440]) {
     const context=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'});
@@ -30,7 +33,9 @@ try {
       assert.deepEqual(await page.locator('img').evaluateAll(images=>images.filter(img=>!img.complete||!img.naturalWidth).map(img=>img.src)),[]);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width} ${path}`);
       assert.equal(await page.locator('.project-gallery-item').count(),4);
-      assert.equal(await page.locator('.project-case-card').count(),1);
+      assert.equal(await page.locator('.project-case-card').count(),completedProjectCount);
+      assert.equal(await page.locator('.project-case-card img').count(),completedProjectPhotoCount);
+      assert.ok(await page.getByText('Sete Lagoas, Minas Gerais',{exact:true}).isVisible());
       assert.ok(await page.getByText('Monte Sião, Minas Gerais',{exact:true}).isVisible());
       assert.equal(await page.locator('.service-card .project-photo').count(),6);
       const common='.story-controls button,.project-gallery-item figcaption,.project-gallery-heading h2,.project-gallery-heading > p,.service-card-title,.project-preview strong,.hero-title,.hero-title em,.hero-description';
@@ -57,11 +62,11 @@ try {
       for(const selector of ['.hero','.project-gallery-section',path==='/'?'.surfaces-section':'.dark-section']) {
         await page.locator(selector).screenshot({path:`${output}/${width}-${path==='/'?'home':'sp'}-${selector.slice(1)}.png`});
       }
-      results.push({width,path,photographs:6,gallery:4,contrastChecks:contrast.length,minimumContrast:Math.min(...contrast.map(item=>item.ratio))});
+      results.push({width,path,projectPhotographs:completedProjectPhotoCount,gallery:4,contrastChecks:contrast.length,minimumContrast:Math.min(...contrast.map(item=>item.ratio))});
     }
     assert.deepEqual(errors,[]);
     await context.close();
   }
   await writeFile(`${output}/results.json`,JSON.stringify(results,null,2));
-  console.log('10 responsive page checks passed, with restored photographs, gallery navigation and text contrast >=4.5:1.');
+  console.log('10 responsive page checks passed, with all completed-project photographs, gallery navigation and text contrast >=4.5:1.');
 } finally {await browser.close();await server.close();}

@@ -5,9 +5,15 @@ import sharp from 'sharp';
 import projects from '../data/completed-projects.json' with { type: 'json' };
 
 for (const [projectId, project] of Object.entries(projects)) {
-  void test(`${project.location} has two preserved photos and responsive variants`, async () => {
+  void test(`${project.location} has preserved photos and responsive variants`, async () => {
     assert.equal(project.status, 'Projeto concluído');
-    assert.equal(project.photos.length, 2);
+    assert.ok(project.photos.length >= 2);
+
+    if (projectId === 'sete-lagoas-mg') {
+      assert.equal(project.photos.length, 3);
+      assert.match(project.description, /três ângulos/);
+      assert.match(project.photos[2].alt, /jogadores utilizando a quadra/i);
+    }
 
     for (const photo of project.photos) {
       assert.ok(photo.alt.includes(project.location.split(',')[0]));

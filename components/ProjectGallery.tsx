@@ -38,9 +38,12 @@ export default function ProjectGallery() {
         <div className="project-case-list">
           {projects.map(([id, project]) => (
             <article className="project-case-card" id={`quadras-reais-${id}`} key={id}>
-              <div className="project-case-photo-grid">
+              <div className={`project-case-photo-grid${project.photos.length > 2 ? ' project-case-photo-grid--three' : ''}`}>
                 {project.photos.map((photo, index) => {
                   const base = `/images/project-cases/${id}/${photo.id}`;
+                  const photoSizes = project.photos.length > 2
+                    ? '(max-width: 700px) 50vw, (max-width: 1024px) 32vw, 18vw'
+                    : '(max-width: 700px) 50vw, 32vw';
                   const srcSet = (format: string) => [360, 720, 1080]
                     .map(width => `${base}-${width}.${format} ${width}w`)
                     .join(', ');
@@ -48,12 +51,12 @@ export default function ProjectGallery() {
                   return (
                     <figure className="project-case-photo" key={photo.id}>
                       <picture>
-                        <source type="image/avif" srcSet={srcSet('avif')} sizes="(max-width: 700px) 50vw, 32vw" />
+                        <source type="image/avif" srcSet={srcSet('avif')} sizes={photoSizes} />
                         {/* oxlint-disable-next-line next/no-img-element -- Responsive pre-encoded WebP and AVIF assets. */}
                         <img
                           src={`${base}-1080.webp`}
                           srcSet={srcSet('webp')}
-                          sizes="(max-width: 700px) 50vw, 32vw"
+                          sizes={photoSizes}
                           width={1080}
                           height={810}
                           alt={photo.alt}
@@ -61,7 +64,7 @@ export default function ProjectGallery() {
                           decoding="async"
                         />
                       </picture>
-                      <figcaption>Vista {index + 1}</figcaption>
+                      <figcaption>{photo.caption ?? `Vista ${index + 1}`}</figcaption>
                     </figure>
                   );
                 })}
